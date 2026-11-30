@@ -1,91 +1,91 @@
 (() => {
-  const AUTH_API_URL = 'https://authn.barrycumbie.com/api/authn/login';
-  const FALLBACK_PASSWORD = 'cat';
+  document
+    .querySelector('#login')
+    .addEventListener(
+      'click',
+      login
+    );
 
-  console.info('[auth] Fallback mode available via configured fallback password.');
+  document
+    .querySelector('#register')
+    .addEventListener(
+      'click',
+      register
+    );
 
-  if (window.brainBucketAuth && window.brainBucketAuth.isAuthenticated()) {
-    window.location.replace(window.brainBucketAuth.getHomeUrl());
-    return;
+  async function sendAuth(url) {
+
+    const credentials = {
+      username:
+        document
+          .querySelector('#username')
+          .value,
+      password:
+        document
+          .querySelector('#password')
+          .value
+    };
+
+    const response =
+      await fetch(
+        url,
+        {
+          method:
+            'POST',
+          headers: {
+            'Content-Type':
+              'application/json'
+          },
+          body:
+            JSON.stringify(
+              credentials
+            )
+        }
+      );
+
+    const data =
+      await response.json();
+
+    return {
+      ok: response.ok,
+      data: data
+    };
+
   }
 
-  const loginForm = document.getElementById('loginForm');
-  const loginButton = document.getElementById('loginBtn');
-  const userBox = document.getElementById('userBox');
-  const passBox = document.getElementById('passBox');
-  const authMessage = document.getElementById('authMsg');
+  async function login() {
 
-  if (!loginForm || !loginButton || !userBox || !passBox || !authMessage) {
-    return;
-  }
+    const result =
+      await sendAuth(
+        '/api/auth/login'
+      );
 
-  function setAuthMessage(message, isError = false) {
-    authMessage.textContent = message;
-    authMessage.classList.toggle('text-danger', isError);
-    authMessage.classList.toggle('text-secondary', !isError);
-  }
-
-  function setAuthenticatedSession(username, token) {
-    sessionStorage.setItem('sessionAuthN', 'true');
-    sessionStorage.setItem('sessionUser', username);
-
-    if (token) {
-      sessionStorage.setItem('sessionToken', token);
-    }
-  }
-
-  function normalizeUsername(rawValue) {
-    return String(rawValue || '').trim() || 'guest';
-  }
-
-  async function authenticateWithApi(username, password) {
-    const response = await fetch(AUTH_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        username,
-        password,
-      }),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Login failed: ${response.status}`);
-    }
-
-    return response.json();
-  }
-
-  async function handleLogin() {
-    const username = normalizeUsername(userBox.value);
-    const enteredPassword = String(passBox.value || '').trim();
-    const selectedPassword = enteredPassword || FALLBACK_PASSWORD;
-
-    setAuthMessage('Authenticating...');
-
-    try {
-      const data = await authenticateWithApi(username, selectedPassword);
-      setAuthenticatedSession(username, data && data.token ? data.token : '');
-      setAuthMessage('Success. Redirecting...');
-      window.location.assign(window.brainBucketAuth.getHomeUrl());
+    if (result.ok) {
+      window.location.assign('/');
       return;
-    } catch (error) {
-      if (selectedPassword === FALLBACK_PASSWORD) {
-        setAuthenticatedSession(username, 'fallback-mode');
-        console.warn('[auth] API login failed. Using fallback mode.', error);
-        setAuthMessage('Success. Redirecting...');
-        window.location.assign(window.brainBucketAuth.getHomeUrl());
-        return;
-      }
-
-      sessionStorage.setItem('sessionAuthN', 'false');
-      setAuthMessage('Login failed. Check credentials and try again.', true);
     }
+
+    document
+      .querySelector('#messageAuth')
+      .textContent = result.data.error;
+
   }
 
-  loginForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    handleLogin();
-  });
+  async function register() {
+
+    const result =
+      await sendAuth(
+        '/api/auth/register'
+      );
+
+    if (!result.ok) {
+      document
+        .querySelector('#messageAuth')
+        .textContent = result.data.error;
+      return;
+    }
+
+    await login();
+
+  }
 })();
