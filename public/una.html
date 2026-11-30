@@ -14,38 +14,78 @@
 <body>
 
   <div id="home">
-    <h1>
-      Una
-    </h1>
+    <section class="home-hero p-4 p-md-5 mb-4 rounded border">
+      <h1>
+        Una
+      </h1>
 
-    <p>
-      Una is a review tool for German students at UNA. It gathers the vocabulary
-      and grammar from your courses in one place, so you can save what you need
-      to work on and review it until it sticks.
-    </p>
-    <p id="vocabCount"></p>
-    <ul>
-      <li>
-        <a href="/pages/vocab.html">vocabulary</a>
-      </li>
-      <li>
-        <a href="/pages/grammarlist.html">grammar</a>
-      </li>
-      <li>
-        <a href="/pages/saves.html">my saves</a>
-      </li>
-      <li>
-        <a href="/pages/vocabreview.html">vocab review</a>
-      </li>
-      <li>
-        <a href="/pages/grammarreview.html">grammar review</a>
-      </li>
-    </ul>
+      <p class="lead">
+        German vocabulary and grammar review for UNA students.
+      </p>
+
+      <p>
+        Una gathers the vocabulary and grammar from your courses in one place, so
+        you can save what you need to work on and review it until it sticks.
+      </p>
+
+      <p id="vocabCount" class="text-secondary"></p>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a class="una-button" href="/pages/vocab.html">Browse Vocabulary</a>
+        <a class="una-button" href="/pages/grammarlist.html">Browse Grammar</a>
+      </div>
+    </section>
+
+    <h2 class="h4">
+      What You Can Do
+    </h2>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">Look Up Words</h3>
+            <p class="card-text">
+              Browse the textbook vocabulary by book and chapter, or search for any
+              German or English word in the dictionary.
+            </p>
+            <a href="/pages/dictionary.html">Open the Dictionary</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">Save What You Need</h3>
+            <p class="card-text">
+              Log in to save words and grammar concepts, and keep them together in
+              one place.
+            </p>
+            <a href="/pages/saves.html">See My Saves</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">Review Until It Sticks</h3>
+            <p class="card-text">
+              Flip through flashcards of your saved words, weakest first, and go
+              through your saved grammar concepts.
+            </p>
+            <a class="me-3" href="/pages/vocabreview.html">Vocab Review</a>
+            <a href="/pages/grammarreview.html">Grammar Review</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="about">
-    <h2>
-      about
+    <h2 class="h4">
+      About
     </h2>
 
     <p>
@@ -53,6 +93,7 @@
       and the Department of Foreign Languages.
     </p>
   </div>
+
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="/assets/js/layout.js"></script>

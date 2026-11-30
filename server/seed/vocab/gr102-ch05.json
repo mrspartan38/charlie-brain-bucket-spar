@@ -1,6 +1,6 @@
 {
   "book": "GR102",
-  "chapter": 6,
+  "chapter": 5,
   "level": 100,
   "words": [
     {
@@ -174,7 +174,7 @@
       "tags": []
     },
     {
-      "german": "roentgen", "english": "to x-ray",
+      "german": "röntgen", "english": "to x-ray",
       "partOfSpeech": "verb",
       "tags": []
     },

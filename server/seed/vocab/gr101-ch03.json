@@ -114,8 +114,8 @@
       "tags": []
     },
     {
-      "german": "die Terasse", "english": "the terrace",
-      "partOfSpeech": "noun", "article": "die", "plural": "die Terassen",
+      "german": "die Terrasse", "english": "the terrace",
+      "partOfSpeech": "noun", "article": "die", "plural": "die Terrassen",
       "tags": []
     },
     {
@@ -124,7 +124,7 @@
       "tags": []
     },
     {
-      "german": "das Wohnzimmmer", "english": "the living room",
+      "german": "das Wohnzimmer", "english": "the living room",
       "partOfSpeech": "noun", "article": "das", "plural": "die Wohnzimmer",
       "tags": []
     },
@@ -389,7 +389,7 @@
       "tags": []
     },
     {
-      "german": "winig/winige", "english": "little/few",
+      "german": "wenig/wenige", "english": "little/few",
       "partOfSpeech": "other",
       "tags": []
     },

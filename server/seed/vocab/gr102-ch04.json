@@ -70,7 +70,7 @@
     },
     {
       "german": "das Knie", "english": "the knee",
-      "partOfSpeech": "noun", "article": "das", "plural": "die Knien",
+      "partOfSpeech": "noun", "article": "das", "plural": "die Knie",
       "tags": []
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "german": "das Erdgeschoss", "english": "the ground floor",
-      "partOfSpeech": "noun", "article": "das", "plural": "die Erdgeschossse",
+      "partOfSpeech": "noun", "article": "das", "plural": "die Erdgeschosse",
       "tags": []
     },
     {
@@ -254,7 +254,7 @@
       "tags": []
     },
     {
-      "german": "überprufen", "english": "to review, check",
+      "german": "überprüfen", "english": "to review, check",
       "partOfSpeech": "verb",
       "tags": []
     },

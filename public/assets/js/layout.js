@@ -7,13 +7,14 @@
         { href: '/', label: 'Home' },
         { href: '/pages/vocab.html', label: 'Vocabulary' },
         { href: '/pages/grammarlist.html', label: 'Grammar' },
-        { href: '/pages/dictionary.html', label: 'Dictionary' },
-        { href: '/pages/saves.html', label: 'My saves' }
+        { href: '/pages/dictionary.html', label: 'Dictionary' }
     ];
 
-    const reviewLinks = [
-        { href: '/pages/vocabreview.html', label: 'Vocab review' },
-        { href: '/pages/grammarreview.html', label: 'Grammar review' }
+    // One "My Saves" menu: the saved list first, then the two review pages.
+    const mySavesLinks = [
+        { href: '/pages/saves.html', label: 'Saved Items' },
+        { href: '/pages/vocabreview.html', label: 'Vocab Review' },
+        { href: '/pages/grammarreview.html', label: 'Grammar Review' }
     ];
 
     const footerLinks = [
@@ -63,28 +64,6 @@
         return anchor;
     }
 
-    function buildSearch() {
-        const form = el('form', 'd-flex me-xl-3 mb-2 mb-xl-0', {
-            role: 'search',
-            action: '/pages/dictionary.html',
-            method: 'get'
-        });
-
-        form.appendChild(el('input', 'form-control me-2', {
-            type: 'search',
-            name: 'q',
-            placeholder: 'Search words',
-            'aria-label': 'Search words',
-            minlength: '2',
-            maxlength: '50',
-            required: ''
-        }));
-
-        form.appendChild(el('button', '', { type: 'submit' }, 'search'));
-
-        return form;
-    }
-
     function buildHeader() {
         const nav = el('nav', 'navbar navbar-expand-xl border-bottom', { 'aria-label': 'Main' });
         const container = el('div', 'container');
@@ -104,7 +83,7 @@
         container.appendChild(toggler);
 
         const collapse = el('div', 'collapse navbar-collapse', { id: 'siteNav' });
-         const list = el('ul', 'navbar-nav me-auto mb-2 mb-xl-0');
+        const list = el('ul', 'navbar-nav me-auto mb-2 mb-xl-0');
 
         navLinks.forEach(function (link) {
             const item = el('li', 'nav-item');
@@ -114,28 +93,35 @@
 
         const dropdown = el('li', 'nav-item dropdown');
 
-        dropdown.appendChild(el('a', 'nav-link dropdown-toggle', {
+        const toggle = el('a', 'nav-link dropdown-toggle', {
             href: '#',
             role: 'button',
             'data-bs-toggle': 'dropdown',
             'aria-expanded': 'false'
-        }, 'Review'));
+        }, 'My Saves');
+
+        // the menu title is highlighted when the visitor is on one of its pages
+        if (mySavesLinks.some(function (link) { return isCurrentPage(link.href); })) {
+            toggle.classList.add('active');
+        }
+
+        dropdown.appendChild(toggle);
 
         const menu = el('ul', 'dropdown-menu');
 
-        reviewLinks.forEach(function (link) {
+        mySavesLinks.forEach(function (link) {
             const item = el('li');
             item.appendChild(buildLink(link, 'dropdown-item'));
             menu.appendChild(item);
         });
 
+
         dropdown.appendChild(menu);
         list.appendChild(dropdown);
 
         collapse.appendChild(list);
-        collapse.appendChild(buildSearch());
         collapse.appendChild(el('span', 'navbar-text', { id: 'sessionStatus' }));
-        
+
         container.appendChild(collapse);
         nav.appendChild(container);
 
