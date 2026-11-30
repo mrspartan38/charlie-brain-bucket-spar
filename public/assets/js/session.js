@@ -76,7 +76,7 @@
     }
 
     const button = document.createElement('button');
-    button.textContent = 'log out';
+    button.textContent = 'Log Out';
     button.addEventListener('click', logout);
 
     status.appendChild(button);

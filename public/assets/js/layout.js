@@ -64,28 +64,6 @@
         return anchor;
     }
 
-    function buildSearch() {
-        const form = el('form', 'd-flex me-xl-3 mb-2 mb-xl-0', {
-            role: 'search',
-            action: '/pages/dictionary.html',
-            method: 'get'
-        });
-
-        form.appendChild(el('input', 'form-control me-2', {
-            type: 'search',
-            name: 'q',
-            placeholder: 'Search words',
-            'aria-label': 'Search words',
-            minlength: '2',
-            maxlength: '50',
-            required: ''
-        }));
-
-        form.appendChild(el('button', '', { type: 'submit' }, 'search'));
-
-        return form;
-    }
-
     function buildHeader() {
         const nav = el('nav', 'navbar navbar-expand-xl border-bottom', { 'aria-label': 'Main' });
         const container = el('div', 'container');
@@ -142,7 +120,6 @@
         list.appendChild(dropdown);
 
         collapse.appendChild(list);
-        collapse.appendChild(buildSearch());
         collapse.appendChild(el('span', 'navbar-text', { id: 'sessionStatus' }));
 
         container.appendChild(collapse);
