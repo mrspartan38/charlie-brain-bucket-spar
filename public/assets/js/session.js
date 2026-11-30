@@ -10,7 +10,7 @@
 
     const link = document.createElement('a');
     link.href = '/pages/auth.html';
-    link.textContent = 'log in';
+    link.textContent = 'Log in';
 
     status.appendChild(link);
   }
@@ -66,7 +66,7 @@
 
   function showLoggedIn(user) {
     status.textContent =
-      'logged in as ' +
+      'Logged in as ' +
       user.username +
       (user.role === 'admin' ? ' (admin)' : '') +
       ' ';
@@ -76,7 +76,7 @@
     }
 
     const button = document.createElement('button');
-    button.textContent = 'log out';
+    button.textContent = 'Log Out';
     button.addEventListener('click', logout);
 
     status.appendChild(button);
