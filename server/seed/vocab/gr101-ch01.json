@@ -15,12 +15,12 @@
     },
     {
       "german": "die Maus", "english": "the mouse",
-      "partOfSpeech": "noun", "article": "die", "plural": "die Maüse",
+      "partOfSpeech": "noun", "article": "die", "plural": "die Mäuse",
       "tags": []
     },
     {
       "german": "die Landkarte", "english": "the map",
-      "partOfSpeech": "noun", "article": "die", "plural": "die Landekarten",
+      "partOfSpeech": "noun", "article": "die", "plural": "die Landkarten",
       "tags": []
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "german": "der Kugelschreiber", "english": "the pen",
-      "partOfSpeech": "noun", "article": "der", "plural": "die Kugelschriber",
+      "partOfSpeech": "noun", "article": "der", "plural": "die Kugelschreiber",
       "tags": []
     },
     {
@@ -155,7 +155,7 @@
     },
     {
       "german": "der Rucksack", "english": "the backpack",
-      "partOfSpeech": "noun", "article": "der", "plural": "die Rücksacke",
+      "partOfSpeech": "noun", "article": "der", "plural": "die Rucksäcke",
       "tags": []
     },
     {
@@ -220,7 +220,7 @@
     },
     {
       "german": "der Großvater", "english": "the grandfather",
-      "partOfSpeech": "noun", "article": "der", "plural": "die Größvater",
+      "partOfSpeech": "noun", "article": "der", "plural": "die Großväter",
       "tags": []
     },
     {
@@ -309,8 +309,8 @@
       "tags": []
     },
     {
-      "german": "to go for a walk", "english": "spazieren",
-      "partOfSpeech": "phrase",
+      "german": "spazieren", "english": "to go for a walk",
+      "partOfSpeech": "verb",
       "tags": []
     },
     {
@@ -499,7 +499,7 @@
       "tags": []
     },
     {
-      "german": "sonnig", "english": "sonny",
+      "german": "sonnig", "english": "sunny",
       "partOfSpeech": "other",
       "tags": []
     },

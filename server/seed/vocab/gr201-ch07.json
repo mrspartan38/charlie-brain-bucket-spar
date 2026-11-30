@@ -115,7 +115,7 @@
     },
     {
       "german": "die Werkstatt", "english": "the repair shop",
-      "partOfSpeech": "noun", "article": "die", "plural": "die Werkstatte",
+      "partOfSpeech": "noun", "article": "die", "plural": "die Werkstätten",
       "tags": []
     },
     {
@@ -184,7 +184,7 @@
       "tags": []
     },
     {
-      "german": "sich mit (jmdm.) Straiten", "english": "to argue with someone",
+      "german": "sich mit (jmdm.) streiten", "english": "to argue with someone",
       "partOfSpeech": "verb",
       "tags": []
     },

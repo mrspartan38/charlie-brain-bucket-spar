@@ -10,11 +10,11 @@
     },
     {
       "german": "der Flug", "english": "the flight",
-      "partOfSpeech": "noun", "article": "der", "plural": "die Flüg",
+      "partOfSpeech": "noun", "article": "der", "plural": "die Flüge",
       "tags": []
     },
     {
-      "german": "die Kisten", "english": "box, carton",
+      "german": "die Kiste", "english": "box, carton",
       "partOfSpeech": "noun", "article": "die", "plural": "die Kisten",
       "tags": []
     },
@@ -59,7 +59,7 @@
       "tags": []
     },
     {
-      "german": "die Hinfarht", "english": "the drive there",
+      "german": "die Hinfahrt", "english": "the drive there",
       "partOfSpeech": "noun", "article": "die",
       "tags": []
     },
@@ -75,7 +75,7 @@
     },
     {
       "german": "die Strecke", "english": "stretch, distance between two",
-      "partOfSpeech": "noun", "article": "die", "plural": " die Strecken",
+      "partOfSpeech": "noun", "article": "die", "plural": "die Strecken",
       "tags": []
     },
     {
@@ -100,7 +100,7 @@
     },
     {
       "german": "der Aufenthalt", "english": "stay (in a hotel, city, etc.)",
-      "partOfSpeech": "noun", "article": "der", "plural": "die Aufenhälte",
+      "partOfSpeech": "noun", "article": "der", "plural": "die Aufenthalte",
       "tags": []
     },
     {
@@ -169,7 +169,7 @@
       "tags": []
     },
     {
-      "german": "sich*trauen", "english": "to trust oneself to do something",
+      "german": "sich trauen", "english": "to trust oneself to do something",
       "partOfSpeech": "verb",
       "tags": []
     },
@@ -179,7 +179,7 @@
       "tags": []
     },
     {
-      "german": "traineren", "english": "to train, work out",
+      "german": "trainieren", "english": "to train, work out",
       "partOfSpeech": "verb",
       "tags": []
     },
@@ -194,7 +194,7 @@
       "tags": []
     },
     {
-      "german": "kriegen", "english": "to get, to recieve (slang)",
+      "german": "kriegen", "english": "to get, to receive (slang)",
       "partOfSpeech": "verb",
       "tags": []
     },

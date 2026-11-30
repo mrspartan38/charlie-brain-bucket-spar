@@ -158,7 +158,7 @@
       "english": "the tree",
       "partOfSpeech": "noun",
       "article": "der",
-      "plural": "die Baüme",
+      "plural": "die Bäume",
       "tags": []
     },
     {
@@ -201,11 +201,11 @@
       "tags": []
     },
     {
-      "german": "das T-shirt",
+      "german": "das T-Shirt",
       "english": "the t-shirt",
       "partOfSpeech": "noun",
       "article": "das",
-      "plural": "die T-shirts",
+      "plural": "die T-Shirts",
       "tags": []
     },
     {
@@ -321,7 +321,7 @@
       "tags": []
     },
     {
-      "german": "der Badaenzug",
+      "german": "der Badeanzug",
       "english": "the bathing suit",
       "partOfSpeech": "noun",
       "article": "der",
@@ -349,7 +349,7 @@
       "english": "the shorts",
       "partOfSpeech": "noun",
       "article": "die",
-      "plural": "die kurze Hosen",
+      "plural": "die kurzen Hosen",
       "tags": []
     },
     {
@@ -377,7 +377,7 @@
       "tags": []
     },
     {
-      "german": "der Stöckelschuch",
+      "german": "der Stöckelschuh",
       "english": "the high heel",
       "partOfSpeech": "noun",
       "article": "der",

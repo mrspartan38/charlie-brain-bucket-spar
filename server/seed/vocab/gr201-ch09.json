@@ -29,8 +29,8 @@
       "tags": []
     },
     {
-      "german": "die Gaststatt", "english": "the restaurant",
-      "partOfSpeech": "noun", "article": "die", "plural": "die Gaststätte",
+      "german": "die Gaststätte", "english": "the restaurant",
+      "partOfSpeech": "noun", "article": "die", "plural": "die Gaststätten",
       "tags": []
     },
     {
@@ -104,7 +104,7 @@
       "tags": []
     },
     {
-      "german": "funktioneren", "english": "to work, to function",
+      "german": "funktionieren", "english": "to work, to function",
       "partOfSpeech": "verb",
       "tags": []
     },
