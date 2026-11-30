@@ -18,7 +18,14 @@
     </h1>
 
     <form id="dictForm" class="d-flex gap-2 mb-3" role="search" novalidate>
-      <input class="form-control" id="dictQuery" type="search" name="q" placeholder="Search a German or English word" aria-label="Search a German or English word" autocomplete="off" maxlength="50">
+      <div class="position-relative flex-grow-1">
+        <input class="form-control" id="dictQuery" type="search" name="q" placeholder="Search a German or English word"
+          aria-label="Search a German or English word" autocomplete="off" maxlength="50" role="combobox"
+          aria-autocomplete="list" aria-expanded="false" aria-controls="dictSuggest">
+          
+        <ul class="list-group search-suggest" id="dictSuggest" role="listbox" aria-label="Word suggestions" hidden></ul>
+      </div>
+      
       <button type="submit">search</button>
     </form>
 

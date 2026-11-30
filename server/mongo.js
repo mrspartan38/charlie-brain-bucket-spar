@@ -231,7 +231,9 @@ app.get('/api/vocab/search', async function (req, res) {
       a.german.localeCompare(b.german, 'de');
   });
 
-  res.json({ total: total, results: matches.slice(0, 50) });
+const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 50);
+
+  res.json({ total: total, results: matches.slice(0, limit) });
 });
 
 app.get('/api/vocab/count', async function (req, res) {

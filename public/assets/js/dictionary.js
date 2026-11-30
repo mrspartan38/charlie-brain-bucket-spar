@@ -175,8 +175,186 @@
     search(query);
   }
 
+  // ---------- word suggestions under the search box ----------
+
+  const SUGGESTION_LIMIT = 8;
+  const SUGGESTION_DELAY = 200;
+
+  const suggestList = document.querySelector('#dictSuggest');
+
+  let suggestTimer = null;
+  let suggestId = 0;
+  let activeIndex = -1;
+
+  // "Zug" stored with the article "der" shows as "der Zug".
+  function suggestionGerman(word) {
+    const article = word.article;
+
+    if (article && !word.german.toLowerCase().startsWith(article.toLowerCase() + ' ')) {
+      return article + ' ' + word.german;
+    }
+
+    return word.german;
+  }
+
+  function suggestionItems() {
+    return Array.from(suggestList.children);
+  }
+
+  function closeSuggestions() {
+    suggestList.hidden = true;
+    suggestList.textContent = '';
+    activeIndex = -1;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  }
+
+  function setActiveSuggestion(index) {
+    const items = suggestionItems();
+
+    items.forEach(function (item, position) {
+      const isActive = position === index;
+
+      item.classList.toggle('active', isActive);
+      item.setAttribute('aria-selected', String(isActive));
+    });
+
+    activeIndex = index;
+
+    if (items[index]) {
+      input.setAttribute('aria-activedescendant', items[index].id);
+    } else {
+      input.removeAttribute('aria-activedescendant');
+    }
+  }
+
+  function chooseSuggestion(text) {
+    input.value = text.slice(0, 50);
+    closeSuggestions();
+    form.requestSubmit();
+  }
+
+  function showSuggestions(words) {
+    suggestList.textContent = '';
+
+    if (words.length === 0) {
+      closeSuggestions();
+      return;
+    }
+
+    words.forEach(function (word, position) {
+      const german = suggestionGerman(word);
+      const item = document.createElement('li');
+      const strong = document.createElement('strong');
+      const english = document.createElement('span');
+
+      item.id = 'dictSuggest' + position;
+      item.className = 'list-group-item list-group-item-action';
+      item.setAttribute('role', 'option');
+      item.setAttribute('aria-selected', 'false');
+      item.dataset.value = german;
+
+      strong.textContent = german;
+      english.className = 'search-suggest-english';
+      english.textContent = word.english;
+
+      item.appendChild(strong);
+      item.appendChild(document.createTextNode(' '));
+      item.appendChild(english);
+
+      // mousedown fires before the input loses focus, so the click is not lost
+      item.addEventListener('mousedown', function (event) {
+        event.preventDefault();
+        chooseSuggestion(german);
+      });
+
+      suggestList.appendChild(item);
+    });
+
+    suggestList.hidden = false;
+    activeIndex = -1;
+    input.setAttribute('aria-expanded', 'true');
+  }
+
+  async function lookUpSuggestions(query) {
+    suggestId += 1;
+
+    const mine = suggestId;
+    let response;
+
+    try {
+      response = await fetch(
+        '/api/vocab/search?limit=' + SUGGESTION_LIMIT + '&q=' + encodeURIComponent(query)
+      );
+    } catch (error) {
+      closeSuggestions();
+      return;
+    }
+
+    // a newer keystroke already started another lookup
+    if (mine !== suggestId) {
+      return;
+    }
+
+    if (!response.ok) {
+      closeSuggestions();
+      return;
+    }
+
+    const body = await response.json().catch(function () { return {}; });
+
+    if (mine === suggestId) {
+      showSuggestions(body.results || []);
+    }
+  }
+
+  input.addEventListener('input', function () {
+    const query = input.value.trim();
+
+    window.clearTimeout(suggestTimer);
+
+    if (query.length < 2) {
+      suggestId += 1;
+      closeSuggestions();
+      return;
+    }
+
+    suggestTimer = window.setTimeout(function () { lookUpSuggestions(query); }, SUGGESTION_DELAY);
+  });
+
+  input.addEventListener('keydown', function (event) {
+    const items = suggestionItems();
+
+    if (event.key === 'Escape') {
+      closeSuggestions();
+      return;
+    }
+
+    if (suggestList.hidden || items.length === 0) {
+      return;
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setActiveSuggestion((activeIndex + 1) % items.length);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setActiveSuggestion(activeIndex <= 0 ? items.length - 1 : activeIndex - 1);
+    } else if (event.key === 'Enter' && activeIndex >= 0) {
+      event.preventDefault();
+      chooseSuggestion(items[activeIndex].dataset.value);
+    }
+  });
+
+  input.addEventListener('blur', closeSuggestions);
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+
+    // a pending lookup must not reopen the list over the results
+    window.clearTimeout(suggestTimer);
+    suggestId += 1;
+    closeSuggestions();
 
     const query = input.value.trim();
 
