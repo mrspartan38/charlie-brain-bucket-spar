@@ -12,9 +12,9 @@
 
     // One "My Saves" menu: the saved list first, then the two review pages.
     const mySavesLinks = [
-        { href: '/pages/saves.html', label: 'Saved items' },
-        { href: '/pages/vocabreview.html', label: 'Vocab review' },
-        { href: '/pages/grammarreview.html', label: 'Grammar review' }
+        { href: '/pages/saves.html', label: 'Saved Items' },
+        { href: '/pages/vocabreview.html', label: 'Vocab Review' },
+        { href: '/pages/grammarreview.html', label: 'Grammar Review' }
     ];
 
     const footerLinks = [
