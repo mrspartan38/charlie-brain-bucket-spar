@@ -25,7 +25,6 @@ One important decision was whether or not I should include a German dictionary A
 The main changes were the implementation of the flashcards system and a dictionary. The program file to import anki files (`anki-to-seed.mjs`) is more of an aside but still important to mention.
 
 ## Known issues
-- You can't save vocab words from the dictionary
 - There are likely some spelling errors in the vocab that haven't been resolved through testing
 - The login/create account features are on the same page, which can lead to confusion from the side of the user if not careful.
 - There's no way to important non textbook German words and review them.
