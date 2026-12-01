@@ -38,7 +38,7 @@ The main changes were the implementation of the flashcards system and a dictiona
 
 ## Individual Report
 
-TBD
+Link to Individual Report: [Here:](https://github.com/mrspartan38/charlie-brain-bucket-spar/blob/main/docs/individual-report.md)
 
 # Handoff test
 Could next semester's CIS 486 student take over this project?
@@ -126,7 +126,7 @@ Nominally all owned by Evan Sager.
 - found on the local devbox
   
 ## Demo Screenshots:
-- TBD
+- N/A
 
 
 Release: v1.0-capstone
