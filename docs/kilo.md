@@ -16,6 +16,7 @@ Release Candidate [Link](https://github.com/mrspartan38/charlie-brain-bucket-spa
 - Dictionary system to look up words
 - admin/poweruser system that can use CRUD controls to add, edit, and delete vocab/grammar
 - Included in File: .js file that can convert Anki .txt files to .json
+- Mobile Functionality
 
 ## Important Decisions
 
