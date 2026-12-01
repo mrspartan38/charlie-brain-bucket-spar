@@ -28,7 +28,8 @@ The main changes were the implementation of the flashcards system and a dictiona
 - You can't save vocab words from the dictionary
 - There are likely some spelling errors in the vocab that haven't been resolved through testing
 - The login/create account features are on the same page, which can lead to confusion from the side of the user if not careful.
-- There's no way to important non textbook German words and review them. 
+- There's no way to important non textbook German words and review them.
+- No way to grant a user admin access without directly editing MongoDB
   
 ## Next Steps
 - Save words from dicionary
