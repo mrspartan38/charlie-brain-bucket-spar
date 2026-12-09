@@ -6,12 +6,13 @@ I (Evan Sager), am the sole contributer to this repo.
 
 ## Learning
 
- - AI helped with a few things that I was confused about. The first part was creating a user system that used hashed passwords, which is why bjcryptjs is a hard dependency. I also used to to automate the anki txt file import file, because doing it by hand would have taken me days by hand. Another part was getting the flashcard system right and making a comprehensive checklist before I submitted Kilo. 
- - I still needed to understand how the jsons are formatted, because they're required for seeding Mongo, and if they're incorrect, then students would notice the glaring errors. It's also best that I edited the jsons directly, because doing so within the bounds of the app wouldn't have been permenant. What I mean by that is everytime I made a big change to the app, or in testing, I went ahead and reseeded via the jsons. Well the jsons only seed with what's written on it, and when you seed it wipes the Mongo. Therefore, editing the jsons manually saved a bit of time.
-
+ - AI helped with a few things that I was confused about. The first part was creating a user system that used hashed passwords, which is why bjcryptjs is a hard dependency. I also used to to automate the anki txt file import file, because doing it by hand would have taken me days by hand. Another part was getting the flashcard system right and making a comprehensive checklist before I submitted Kilo.
+ - Altogether, I definitely learned a lot about putting together an app via a unified tech stack. I did have some minor issues getting my app running (I had to reconfigure pm2 to run mongo on startup and change the port number in nginx), and I learned a lot from working on the front end too. There were a lot of oppurtunities to implement CRUD features into the app, and hopefully those stood out to you.
 ## Challenge
 
-It did it's job mostly well, but the biggest hiccups were when I was converting the txt files to jsons. The results were imperfect, so I had it also write a corrections file after I had went in and manually edit the vocab jsons.
+AI did it's job mostly well, but the biggest hiccups were when I was converting the txt files to jsons. The results were imperfect, so I had it also write a corrections file after I had went in and manually edit the vocab jsons.
+I still needed to understand how the jsons are formatted, because they're required for seeding Mongo, and if they're incorrect, then students would notice the glaring errors. It's also best that I edited the jsons directly, because doing so within the bounds of the app wouldn't have been permenant. What I mean by that is everytime I made a big change to the app, or in testing, I went ahead and reseeded via the jsons. Well the jsons only seed with what's written on it, and when you seed it wipes the Mongo. Therefore, editing the jsons manually saved a bit of time.
+
 
 ## Decision
 
