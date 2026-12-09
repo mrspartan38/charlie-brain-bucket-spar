@@ -10,17 +10,16 @@ I (Evan Sager), am the sole contributer to this repo.
  - Altogether, I definitely learned a lot about putting together an app via a unified tech stack. I did have some minor issues getting my app running (I had to reconfigure pm2 to run mongo on startup and change the port number in nginx), and I learned a lot from working on the front end too. There were a lot of oppurtunities to implement CRUD features into the app, and hopefully those stood out to you.
 ## Challenge
 
-AI did it's job mostly well, but the biggest hiccups were when I was converting the txt files to jsons. The results were imperfect, so I had it also write a corrections file after I had went in and manually edit the vocab jsons.
-I still needed to understand how the jsons are formatted, because they're required for seeding Mongo, and if they're incorrect, then students would notice the glaring errors. It's also best that I edited the jsons directly, because doing so within the bounds of the app wouldn't have been permenant. What I mean by that is everytime I made a big change to the app, or in testing, I went ahead and reseeded via the jsons. Well the jsons only seed with what's written on it, and when you seed it wipes the Mongo. Therefore, editing the jsons manually saved a bit of time.
-
+- AI did it's job mostly well, but the biggest hiccups were when I was converting the txt files to jsons. The results were imperfect, so I had it also write a corrections file after I had went in and manually edit the vocab jsons.
+- I still needed to understand how the jsons are formatted, because they're required for seeding Mongo, and if they're incorrect, then students would notice the glaring errors. It's also best that I edited the jsons directly, because doing so within the bounds of the app wouldn't have been permenant. What I mean by that is everytime I made a big change to the app, or in testing, I went ahead and reseeded via the jsons. Well the jsons only seed with what's written on it, and when you seed it wipes the Mongo. Therefore, editing the jsons manually saved a bit of time.
 
 ## Decision
 
-An important decision I had to make during the final phase for KILO was whether or not I could use a German Language API as a part of the dictionary section. Well, I did look into it and decided not to use it because the only one I found that was up to par was too time consuming to be able to implement in time. Naturally, that is a feature I would like to implement at some point, after the fact. 
+- An important decision I had to make during the final phase for KILO was whether or not I could use a German Language API as a part of the dictionary section. Well, I did look into it and decided not to use it because the only one I found that was up to par was too time consuming to be able to implement in time. Naturally, that is a feature I would like to implement at some point, after the fact. 
 
 ##  Reflection
 
-I feel that I mostly accomplished what I wanted, but I felt I could have done better in regards to both the dictionary and the grammar review sections, I liked their conciseness, but I could have done a lot more to fill out the pages. The problem is that I can't automate it myself like with vocab, I have to read the textbooks and insert concepts that we discuss, which is obviously time consuming. Another point is the dictionary. While having a dictionary is useful, I should have added a way to add words directly to the dictionary, and not having words linked to the text books by chapter. 
+- I feel that I mostly accomplished what I wanted, but I felt I could have done better in regards to both the dictionary and the grammar review sections, I liked their conciseness, but I could have done a lot more to fill out the pages. The problem is that I can't automate it myself like with vocab, I have to read the textbooks and insert concepts that we discuss, which is obviously time consuming. Another point is the dictionary. While having a dictionary is useful, I should have added a way to add words directly to the dictionary, and not having words linked to the text books by chapter. 
 
 ## Evidence of Contributions
 
